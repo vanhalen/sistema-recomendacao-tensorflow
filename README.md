@@ -1,39 +1,72 @@
-# E-commerce Recommendation System
+# Recomendação de Produtos com TensorFlow
 
-A web application that displays user profiles and product listings, with the ability to track user purchases for future machine learning recommendations using TensorFlow.js.
+Uma aplicação web que exibe perfis de usuários e uma lista de produtos, permitindo registrar compras para gerar recomendações inteligentes no futuro utilizando TensorFlow.js.
 
-## Project Structure
+## 📁 Estrutura do Projeto
 
-- `index.html` - Main HTML file for the application
-- `index.js` - Entry point for the application
-- `view/` - Contains classes for managing the DOM and templates
-- `controller/` - Contains controllers to connect views and services
-- `service/` - Contains business logic for data handling
-- `data/` - Contains JSON files with user and product data
-
-## Setup and Run
-
-1. Install dependencies:
+```text
+.
+├── index.html
+├── index.js
+├── view/
+├── controller/
+├── service/
+└── data/
 ```
+
+### Descrição dos diretórios
+
+- `index.html` — Arquivo principal da aplicação
+- `index.js` — Ponto de entrada da aplicação
+- `view/` — Classes responsáveis pela interface e templates
+- `controller/` — Controladores que conectam as views aos serviços
+- `service/` — Regras de negócio e manipulação de dados
+- `data/` — Arquivos JSON com dados de usuários e produtos
+
+---
+
+## 🚀 Como executar o projeto
+
+### 1. Instale as dependências
+
+```bash
 npm install
 ```
 
-2. Start the application:
-```
+### 2. Inicie a aplicação
+
+```bash
 npm start
 ```
 
-3. Open your browser and navigate to `http://localhost:8080`
+### 3. Acesse no navegador
 
-## Features
+```text
+http://localhost:8080
+```
 
-- User profile selection with details display
-- Past purchase history display
-- Product listing with "Buy Now" functionality
-- Purchase tracking using sessionStorage
+---
 
-## Future Enhancements
+## ✨ Funcionalidades
 
-- TensorFlow.js-based recommendation engine
-- User similarity analysis
-- Product recommendation based on purchase history
+- Seleção de perfil de usuário com exibição de detalhes
+- Exibição do histórico de compras anteriores
+- Listagem de produtos com funcionalidade "Comprar Agora"
+- Rastreamento de compras usando `sessionStorage`
+
+---
+
+## 🔮 Melhorias futuras
+
+- Motor de recomendação baseado em TensorFlow.js
+- Análise de similaridade entre usuários
+- Recomendação de produtos com base no histórico de compras
+
+---
+
+## 🛠 Tecnologias utilizadas
+
+- JavaScript
+- HTML5
+- CSS3
+- TensorFlow.js
