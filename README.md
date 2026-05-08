@@ -63,13 +63,8 @@ http://localhost:8080
 
 - Seleção de perfil de usuário com exibição de detalhes
 - Exibição do histórico de compras anteriores
-- Listagem de produtos com funcionalidade "Comprar Agora"
+- Listagem de produtos com funcionalidade "Comprar"
 - Rastreamento de compras usando `sessionStorage`
-
----
-
-## 🔮 Melhorias futuras
-
 - Motor de recomendação baseado em TensorFlow.js
 - Análise de similaridade entre usuários
 - Recomendação de produtos com base no histórico de compras
@@ -85,6 +80,4 @@ http://localhost:8080
 
 ---
 
-## 📄 Licença
-
-Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+Se precisar de ajuda ou encontrar problemas, não hesite em abrir uma issue no repositório! 🚀
