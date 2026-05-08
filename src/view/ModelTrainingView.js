@@ -31,15 +31,14 @@ export class ModelView extends View {
 
         this.#purchasesDiv.addEventListener('click', () => {
             const purchasesList = this.#allUsersPurchasesList;
-
-            const isHidden = window.getComputedStyle(purchasesList).display === 'none';
+            const isHidden = purchasesList.classList.contains('hidden');
 
             if (isHidden) {
-                purchasesList.style.display = 'block';
+                purchasesList.classList.remove('hidden');
                 this.#purchasesArrow.classList.remove('bi-chevron-down');
                 this.#purchasesArrow.classList.add('bi-chevron-up');
             } else {
-                purchasesList.style.display = 'none';
+                purchasesList.classList.add('hidden');
                 this.#purchasesArrow.classList.remove('bi-chevron-up');
                 this.#purchasesArrow.classList.add('bi-chevron-down');
             }
@@ -51,25 +50,28 @@ export class ModelView extends View {
     }
     updateTrainingProgress(progress) {
         this.#trainModelBtn.disabled = true;
-        this.#trainModelBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Training...';
+        this.#trainModelBtn.innerHTML = `
+            <span class="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" aria-hidden="true"></span>
+            <span>Treinando...</span>
+        `;
 
         if (progress.progress === 100) {
             this.#trainModelBtn.disabled = false;
-            this.#trainModelBtn.innerHTML = 'Train Recommendation Model';
+            this.#trainModelBtn.innerHTML = '<i class="bi bi-cpu"></i><span>Treinar Modelo</span>';
         }
     }
 
     renderAllUsersPurchases(users) {
         const html = users.map(user => {
             const purchasesHtml = user.purchases.map(purchase => {
-                return `<span class="badge bg-light text-dark me-1 mb-1">${purchase.name}</span>`;
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 mr-1 mb-1">${purchase.name}</span>`;
             }).join('');
 
             return `
-                <div class="user-purchase-summary">
-                    <h6>${user.name} (Age: ${user.age})</h6>
-                    <div class="purchases-badges">
-                        ${purchasesHtml || '<span class="text-muted">No purchases</span>'}
+                <div class="user-purchase-summary py-3 border-b border-slate-100 last:border-b-0">
+                    <h4 class="text-sm font-semibold text-slate-800 mb-1.5">${user.name} <span class="text-xs font-normal text-slate-500">(Idade: ${user.age})</span></h4>
+                    <div class="purchases-badges flex flex-wrap">
+                        ${purchasesHtml || '<span class="text-xs text-slate-400 italic">Sem compras</span>'}
                     </div>
                 </div>
             `;

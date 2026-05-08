@@ -44,7 +44,7 @@ export class UserView extends View {
         if (!this.#purchaseTemplate) return;
 
         if (!pastPurchases || pastPurchases.length === 0) {
-            this.#pastPurchasesList.innerHTML = '<p>No past purchases found.</p>';
+            this.#pastPurchasesList.innerHTML = '<p class="col-span-full text-sm text-slate-500 italic py-2">Nenhuma compra anterior encontrada.</p>';
             return;
         }
 
@@ -61,7 +61,7 @@ export class UserView extends View {
 
     addPastPurchase(product) {
 
-        if (this.#pastPurchasesList.innerHTML.includes('No past purchases found')) {
+        if (this.#pastPurchasesList.innerHTML.includes('Nenhuma compra anterior encontrada')) {
             this.#pastPurchasesList.innerHTML = '';
         }
 
@@ -73,10 +73,10 @@ export class UserView extends View {
         this.#pastPurchasesList.insertAdjacentHTML('afterbegin', purchaseHtml);
 
         const newPurchase = this.#pastPurchasesList.firstElementChild.querySelector('.past-purchase');
-        newPurchase.classList.add('past-purchase-highlight');
+        newPurchase.classList.add('past-purchase-highlight', '!bg-emerald-50', '!border-emerald-200');
 
         setTimeout(() => {
-            newPurchase.classList.remove('past-purchase-highlight');
+            newPurchase.classList.remove('past-purchase-highlight', '!bg-emerald-50', '!border-emerald-200');
         }, 1000);
 
         this.attachPurchaseClickHandlers();
@@ -109,7 +109,7 @@ export class UserView extends View {
 
                 const product = JSON.parse(purchaseElement.dataset.product);
                 const userId = this.getSelectedUserId();
-                const element = purchaseElement.closest('.col-md-6');
+                const element = purchaseElement.closest('.past-purchase-item');
 
                 this.#onPurchaseRemove({ element, userId, product });
 

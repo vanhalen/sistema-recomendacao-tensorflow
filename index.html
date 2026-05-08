@@ -1,87 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-commerce Recommendation System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Sistema de Recomendação de E-commerce</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50:  '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -12px rgba(79, 70, 229, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
-    <div class="main">
-        <h1>E-commerce Recommendation System</h1>
+<body class="font-sans antialiased text-slate-800 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-violet-50 min-h-screen">
 
-        <div class="row mt-3">
-            <div class="col-md-4">
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h4>User Profile</h4>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Cabeçalho -->
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 grid place-items-center text-white shadow-soft">
+                    <i class="bi bi-stars text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-600">E-commerce + IA</p>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Sistema de Recomendação</h1>
+                </div>
+            </div>
+            <p class="text-slate-500 text-sm sm:text-base max-w-2xl">
+                Visualize recomendações de produtos geradas em tempo real por um modelo de IA treinado com TensorFlow.js, baseado nas
+                preferências e características do usuário.
+            </p>
+            <p class="text-slate-500 text-sm sm:text-base max-w-2xl">
+            Selecione um usuário para visualizar as recomendações, adicione ou remova compras do histórico e treine novamente o
+            modelo para gerar novas sugestões personalizadas.
+            </p>
+        </header>
+
+        <!-- Grade superior: Perfil + Treinamento -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+
+            <!-- Perfil do Usuário -->
+            <section class="bg-white rounded-2xl border border-slate-200/70 shadow-soft overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 grid place-items-center">
+                        <i class="bi bi-person-circle text-lg"></i>
+                    </span>
+                    <h2 class="font-semibold text-slate-900">Perfil do Usuário</h2>
+                </div>
+                <div class="p-6">
+                    <form id="userForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="userSelect" class="block text-xs font-medium text-slate-600 mb-1.5">Selecionar Usuário</label>
+                            <select id="userSelect"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                                <option value="">-- Selecione um usuário --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="userAge" class="block text-xs font-medium text-slate-600 mb-1.5">Idade</label>
+                            <input type="number" id="userAge" disabled
+                                class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700 disabled:cursor-not-allowed outline-none">
+                        </div>
+                    </form>
+
+                    <div id="pastPurchasesContainer" class="mt-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                                <i class="bi bi-bag-check text-brand-600"></i>
+                                Compras Anteriores
+                            </h3>
+                        </div>
+                        <div id="pastPurchasesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                     </div>
-                    <div class="card-body">
-                        <form id="userForm">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="userSelect" class="form-label">Select User</label>
-                                    <select class="form-select" id="userSelect">
-                                        <option value="">-- Select a user --</option>
-                                    </select>
-                                </div>
+                </div>
+            </section>
 
-                                <div class="col-md-6 mb-3">
-                                    <label for="userAge" class="form-label">Age</label>
-                                    <input type="number" class="form-control" id="userAge" disabled>
-                                </div>
-                            </div>
-                        </form>
+            <!-- Treinamento do Modelo -->
+            <section class="bg-white rounded-2xl border border-slate-200/70 shadow-soft overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-lg bg-violet-50 text-violet-600 grid place-items-center">
+                        <i class="bi bi-cpu text-lg"></i>
+                    </span>
+                    <h2 class="font-semibold text-slate-900">Treinamento do Modelo</h2>
+                </div>
+                <div class="p-6">
+                    <div class="model-controls flex flex-wrap gap-3">
+                        <button id="trainModelBtn"
+                            class="train-model-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 text-white text-sm font-semibold shadow-soft hover:from-brand-700 hover:to-violet-700 transition disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i class="bi bi-cpu"></i>
+                            <span>Treinar Modelo</span>
+                        </button>
+                        <button id="runRecommendationBtn" disabled
+                            class="train-model-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-soft hover:bg-emerald-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="bi bi-magic"></i>
+                            <span>Gerar Recomendação</span>
+                        </button>
+                    </div>
 
-                        <div id="pastPurchasesContainer" class="mt-4">
-                            <h5>Past Purchases</h5>
-                            <div id="pastPurchasesList" class="row"></div>
+                    <div class="all-users-purchases mt-6">
+                        <button type="button" id="purchasesDiv"
+                            class="w-full flex items-center justify-between text-left px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+                            <span class="text-sm font-medium text-slate-800 flex items-center gap-2">
+                                <i class="bi bi-people text-slate-500"></i>
+                                Dados de Compras de Todos os Usuários
+                            </span>
+                            <i id="purchasesArrow" class="bi bi-chevron-down text-slate-500"></i>
+                        </button>
+                        <div id="allUsersPurchasesList"
+                            class="user-purchases-data overflow-auto mt-3 px-1 hidden"
+                            style="max-height: 320px;">
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+        </div>
 
-            <div class="col-md-4">
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h4>Model Training</h4>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="model-controls d-flex gap-2">
-                                <button id="trainModelBtn" class="btn btn-primary train-model-btn">
-                                    <i class="bi bi-cpu"></i> Train Model
-                                </button>
-                                <button disabled id="runRecommendationBtn" class="btn btn-success train-model-btn">
-                                    <i class="bi bi-cpu"></i> Run Recommendation
-                                </button>
-                            </div>
-                        </div>
-
-
-                        <div class="all-users-purchases">
-                            <h5 id="purchasesDiv" style="cursor: pointer;">
-                                All Users Purchase Data
-                                <i id="purchasesArrow" class="bi bi-chevron-down"></i>
-                            </h5>
-                            <div id="allUsersPurchasesList" class="user-purchases-data overflow-auto"
-                                style="max-height: 400px;display: none;">
-                            </div>
-                        </div>
-                    </div>
+        <!-- Lista de produtos -->
+        <section>
+            <div class="flex items-end justify-between mb-5">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Produtos</h2>
+                    <p class="text-sm text-slate-500">Selecione um usuário para liberar a compra ou ver recomendações.</p>
                 </div>
             </div>
-        </div>
+            <div id="productList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
 
-        <h3 class="">Products</h3>
-        <div class="row" id="productList">
-        </div>
     </div>
-
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
     <script type="module" src="./src/index.js"></script>
