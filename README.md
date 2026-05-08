@@ -2,6 +2,18 @@
 
 Uma aplicação web que exibe perfis de usuários e uma lista de produtos, permitindo registrar compras para gerar recomendações inteligentes no futuro utilizando TensorFlow.js.
 
+## 🌐 Demonstração online
+
+Acesse uma versão de exemplo do projeto em: [https://sistemarecomendacao.rodrigorchagas.com.br](https://sistemarecomendacao.rodrigorchagas.com.br)
+
+## ⭐ Arquivo principal
+
+O coração do projeto é o worker de treinamento e recomendação:
+
+- [`src/workers/modelTrainingWorker.js`](src/workers/modelTrainingWorker.js)
+
+É nele que acontecem a codificação dos dados (produtos e usuários em vetores numéricos), a montagem da rede neural com TensorFlow.js, o treinamento do modelo e a geração das recomendações. Recomenda-se começar a leitura por esse arquivo.
+
 ## 📁 Estrutura do Projeto
 
 ```text
