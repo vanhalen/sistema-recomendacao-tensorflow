@@ -156,6 +156,41 @@
 
     </div>
 
+    <footer class="border-t border-slate-200/70 bg-white/70 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <div class="flex justify-center gap-3 mb-4">
+                <a href="https://www.linkedin.com/in/rodrigo-chagas-98792199" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn de Rodrigo Chagas"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-600 hover:text-brand-600 hover:border-brand-200 hover:bg-brand-50 transition">
+                    <i class="bi bi-linkedin text-lg"></i>
+                </a>
+                <a href="https://github.com/vanhalen" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub de Rodrigo Chagas"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-600 hover:text-brand-600 hover:border-brand-200 hover:bg-brand-50 transition">
+                    <i class="bi bi-github text-lg"></i>
+                </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4 text-sm text-slate-600">
+                <a href="mailto:contato@rodrigorchagas.com.br" class="inline-flex items-center gap-2 hover:text-brand-600 transition">
+                    <i class="bi bi-envelope text-brand-600"></i>
+                    contato@rodrigorchagas.com.br
+                </a>
+                <a href="https://rodrigorchagas.com.br/contato" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-200 text-brand-600 font-medium hover:bg-brand-50 transition">
+                    Entre em contato
+                </a>
+            </div>
+
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                <a href="https://rodrigorchagas.com.br" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-brand-600 transition">
+                    Rodrigo Chagas&copy; 2026-<span id="currentYear"></span> Todos os direitos reservados
+                </a>
+            </p>
+        </div>
+    </footer>
+
     <!-- Botão flutuante: reabrir gráficos de treinamento -->
     <button id="toggleVisorBtn" type="button"
         title="Mostrar/Ocultar gráficos de treinamento"
@@ -166,6 +201,9 @@
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
     <script type="module" src="./src/index.js"></script>
 </body>
 

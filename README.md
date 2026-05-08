@@ -2,9 +2,9 @@
 
 Uma aplicação web que exibe perfis de usuários e uma lista de produtos, permitindo registrar compras para gerar recomendações inteligentes no futuro utilizando TensorFlow.js.
 
-## 🌐 Demonstração online
+## 🌐 Acesse a demonstração
 
-Acesse uma versão de exemplo do projeto em: [https://sistemarecomendacao.rodrigorchagas.com.br](https://sistemarecomendacao.rodrigorchagas.com.br)
+[https://sistemarecomendacao.rodrigorchagas.com.br](https://sistemarecomendacao.rodrigorchagas.com.br)
 
 ## ⭐ Arquivo principal
 
@@ -82,3 +82,9 @@ http://localhost:8080
 - HTML5
 - CSS3
 - TensorFlow.js
+
+---
+
+## 📄 Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
