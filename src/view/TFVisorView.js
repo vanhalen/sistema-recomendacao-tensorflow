@@ -11,6 +11,64 @@ export class TFVisorView extends View {
         super();
 
         tfvis.visor().open();
+        this.attachVisorToggleButton();
+
+        window.addEventListener('resize', () => {
+            if (this.#lossPoints.length > 0) this.renderCharts();
+        });
+    }
+
+    getSurfaceStyle() {
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        return isMobile
+            ? { display: 'block', width: '100%' }
+            : { display: 'inline-block', width: '49%' };
+    }
+
+    renderCharts() {
+        const surfaceStyle = this.getSurfaceStyle();
+
+        tfvis.render.linechart(
+            {
+                name: 'Precisão do Modelo',
+                tab: 'Treinamento',
+                style: surfaceStyle
+            },
+            { values: this.#accPoints, series: ['precisão'] },
+            {
+                xLabel: 'Época (Ciclos de Treinamento)',
+                yLabel: 'Precisão (%)',
+                height: 300
+            }
+        );
+
+        tfvis.render.linechart(
+            {
+                name: 'Erro de Treinamento',
+                tab: 'Treinamento',
+                style: surfaceStyle
+            },
+            { values: this.#lossPoints, series: ['erros'] },
+            {
+                xLabel: 'Época (Ciclos de Treinamento)',
+                yLabel: 'Valor do Erro',
+                height: 300
+            }
+        );
+    }
+
+    attachVisorToggleButton() {
+        const btn = document.querySelector('#toggleVisorBtn');
+        if (!btn) return;
+
+        btn.addEventListener('click', () => {
+            const visor = tfvis.visor();
+            if (visor.isOpen()) {
+                visor.close();
+            } else {
+                visor.open();
+            }
+        });
     }
 
     renderData(data) {
@@ -34,34 +92,7 @@ export class TFVisorView extends View {
         this.#accPoints.push({ x: epoch, y: accuracy });
         this.#logs.push(log);
 
-        tfvis.render.linechart(
-            {
-                name: 'Precisão do Modelo',
-                tab: 'Treinamento',
-                style: { display: 'inline-block', width: '49%' }
-            },
-            { values: this.#accPoints, series: ['precisão'] },
-            {
-                xLabel: 'Época (Ciclos de Treinamento)',
-                yLabel: 'Precisão (%)',
-                height: 300
-            }
-        );
-
-        tfvis.render.linechart(
-            {
-                name: 'Erro de Treinamento',
-                tab: 'Treinamento',
-                style: { display: 'inline-block', width: '49%' }
-            },
-            { values: this.#lossPoints, series: ['erros'] },
-            {
-                xLabel: 'Época (Ciclos de Treinamento)',
-                yLabel: 'Valor do Erro',
-                height: 300
-            }
-        );
-
+        this.renderCharts();
     }
 
 

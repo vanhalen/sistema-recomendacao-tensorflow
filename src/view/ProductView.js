@@ -1,5 +1,30 @@
 import { View } from './View.js';
 
+const PRODUCT_ICONS = {
+    1: 'bi bi-headphones',
+    2: 'bi bi-smartwatch',
+    3: 'bi bi-speaker',
+    4: 'ph ph-t-shirt',
+    5: 'ph ph-pants',
+    6: 'ph ph-sneaker',
+    8: 'ph ph-baseball-cap',
+    9: 'bi bi-backpack',
+    10: 'bi bi-sunglasses',
+};
+const DEFAULT_PRODUCT_ICON = 'bi bi-bag-heart';
+
+const COLOR_MAP = {
+    'preto':    '#1f2937',
+    'prata':    '#9ca3af',
+    'azul':     '#2563eb',
+    'branco':   '#cbd5e1',
+    'vermelho': '#dc2626',
+    'bege':     '#d4a373',
+    'cinza':    '#6b7280',
+    'marrom':   '#78350f',
+};
+const DEFAULT_COLOR = '#6366f1';
+
 export class ProductView extends View {
     // DOM elements
     #productList = document.querySelector('#productList');
@@ -30,12 +55,15 @@ export class ProductView extends View {
     render(products, disableButtons = true) {
         if (!this.#productTemplate) return;
         const html = products.map(product => {
+            const colorKey = (product.color || '').toLowerCase().trim();
             return this.replaceTemplate(this.#productTemplate, {
                 id: product.id,
                 name: product.name,
                 category: product.category,
                 price: product.price,
                 color: product.color,
+                icon: PRODUCT_ICONS[product.id] || DEFAULT_PRODUCT_ICON,
+                iconColor: COLOR_MAP[colorKey] || DEFAULT_COLOR,
                 product: JSON.stringify(product)
             });
         }).join('');

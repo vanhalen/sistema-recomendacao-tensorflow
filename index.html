@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -154,6 +155,15 @@
         </section>
 
     </div>
+
+    <!-- Botão flutuante: reabrir gráficos de treinamento -->
+    <button id="toggleVisorBtn" type="button"
+        title="Mostrar/Ocultar gráficos de treinamento"
+        aria-label="Mostrar/Ocultar gráficos de treinamento"
+        class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-gradient-to-r from-brand-600 to-violet-600 text-white text-sm font-semibold shadow-soft hover:from-brand-700 hover:to-violet-700 hover:scale-[1.03] active:scale-[0.98] transition">
+        <i class="bi bi-graph-up-arrow text-lg"></i>
+        <span class="hidden sm:inline">Gráficos</span>
+    </button>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
     <script type="module" src="./src/index.js"></script>
